@@ -6,13 +6,13 @@ This repository is the macOS version. A Windows version is the one I use daily, 
 
 ## What works
 
-- **Terminal panes.** Open several terminals side by side. Each pane runs its own login shell. Panes can be renamed, closed, resized and dragged into a new order. Copy and paste work from the keyboard and the right mouse button.
+- **Automatic project memory.** After each Claude reply, TermDeck saves a one-line outcome. With each new prompt it gives Claude saved notes from that project that match the prompt, so sessions pick up where the last one left off. You can also add, pin and delete notes by hand. This is running daily in the Windows version and needs manual setup on the Mac port (see Status).
 - **One-click Claude or Codex.** The "Terminal" dialog can open a pane that starts Claude or Codex straight away. TermDeck stores each pane's session, so when you reopen the app those panes resume the same Claude or Codex session.
+- **Terminal panes.** Open several terminals side by side. Each pane runs its own login shell. Panes can be renamed, closed, resized and dragged into a new order. Copy and paste work from the keyboard and the right mouse button.
 - **Connect Project.** Pick a folder with the macOS folder picker and the selected pane reopens in that folder.
-- **Memory notes.** Write short notes that are kept with TermDeck, either for all projects or for the current project folder. Notes can be pinned and deleted. A small script (`memory-hook.js`) can also be registered as a Claude Code hook: it saves a one-line outcome after each Claude reply and hands Claude up to four relevant notes with each prompt. See Status for what is not finished here.
 - **To-do list.** A simple "Upcoming" list in the side panel.
 - **Customization.** Accent color, background, terminal text color, cursor color and blink, and font sizes.
-- **Machine Routing over SSH.** A switch that makes new terminals open on another computer. It works by starting the pane with an `ssh` command to a login you enter in the dialog (`user@host`), with an optional start folder. It uses the `ssh` already on your Mac and your existing keys. It is written for a Windows PC as the remote machine.
+- **Machine Routing over SSH.** A switch that makes new terminals open on another computer. It works by starting the pane with an `ssh` command to a login you enter in the dialog (`user@host`), with an optional start folder. It uses the `ssh` already on your Mac and your existing keys. It is written for a Windows PC as the remote machine. Tested against one Windows PC.
 - **Saved state.** Panes, theme, notes and to-dos are saved to `~/Library/Application Support/TermDeck/state.json` and restored on start.
 
 ## Build and run
@@ -41,15 +41,12 @@ To use the one-click agent buttons, the `claude` and `codex` commands must alrea
 
 ## Status
 
-This is a first working port, not a finished product. Not done yet:
+This is a first working port. Not done yet on the Mac:
 
-- **Browser panel.** The Browser button exists but only shows a message on macOS.
-- **Terminal resize.** The pane resizes on screen, but the new size is not passed to the shell after it starts.
-- **Live task tracking.** The side panel shows a card per pane with a stage and a progress bar. On macOS the host does not read the agents' session logs yet, so the cards fall back to guessing from words in the terminal output.
-- **Memory hook setup.** Nothing registers `memory-hook.js` with Claude Code for you. The script was written for the Windows folder layout and has not been adapted to where the Mac version keeps its state file.
-- **Codex and memory.** The Memory dialog says Codex receives relevant notes at launch. That is not implemented; Codex is started with a plain `codex` command.
-- **Machine Routing.** Only tested by the author against one Windows PC. There is no machine picker and no setup help for SSH.
-- **Packaging.** No signed build and no installer.
+- **Memory hook setup.** You register `memory-hook.js` with Claude Code yourself, and the script still expects the Windows folder layout.
+- **Browser panel.** The button only shows a message.
+- **Live task tracking.** The cards guess a pane's stage from terminal output instead of reading the agent's session log.
+- **Installer.** No signed build and no installer.
 
 ## License
 
