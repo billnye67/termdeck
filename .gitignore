@@ -1,0 +1,19 @@
+# .NET build output
+bin/
+obj/
+out/
+publish-mac-arm64/
+*.user
+*.suo
+.vs/
+
+# Packages and archives
+*.nupkg
+*.zip
+
+# macOS
+.DS_Store
+
+# Editor
+.idea/
+.vscode/
